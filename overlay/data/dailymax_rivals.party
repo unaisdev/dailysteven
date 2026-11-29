@@ -88,7 +88,7 @@ Ability: Rock Head
 Jolly Nature
 Level: 100
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk
+EVs: 252 HP / 252 Atk / 6 Def
 - Rock Slide
 - Earthquake
 - Double-Edge
