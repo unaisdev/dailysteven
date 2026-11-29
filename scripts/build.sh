@@ -19,6 +19,12 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TC="$ROOT/.toolchain"
 GAME_DIR="$ROOT/pokeemerald-expansion"
 
+# The pre-build config audit invokes arm-none-eabi-gcc to inspect the effective
+# config, so expose the project-local compiler before running the audits.
+if [ -x "$TC/arm-none-eabi/bin/arm-none-eabi-gcc" ]; then
+  export PATH="$TC/arm-none-eabi/bin:$PATH"
+fi
+
 if [ ! -d "$GAME_DIR" ]; then
   echo "pokeemerald-expansion/ missing. Run scripts/get-expansion.sh first."; exit 1
 fi
@@ -45,7 +51,7 @@ else
   MAKE=make
 fi
 
-JOBS="$(sysctl -n hw.ncpu 2>/dev/null || nproc)"
+JOBS="$(sysctl -n hw.ncpu 2>/dev/null || getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)"
 GAME="${BUILD:-firered}"
 # The Makefile treats any value other than firered/leafgreen as Emerald.
 [ "$GAME" = emerald ] && GAME=""

@@ -100,6 +100,10 @@ El generador vive en [dailymaximo_team.c](overlay/src/dailymaximo_team.c). Tiene
 
 El mínimo de 2700 permite que una especie débil aparezca acompañada de otras que compensen la suma. En una comprobación de 10.000 semillas con la ROM pública 0.1.2, la mediana fue **2778** y los equipos observados iban de **2700 a 3290**. El BST mide estadísticas base. La cobertura de tipos, la velocidad, los objetos y las combinaciones disponibles en dobles también influyen en cada enfrentamiento. El sorteo puede dar combinaciones poco cómodas, como una Cinta Elegida junto a varios movimientos de estado.
 
+### Consultar el equipo diario en macOS
+
+Después de preparar el toolchain y el árbol, instala [mGBA 0.10.5 universal](https://mgba.io/downloads.html) en `.toolchain/mGBA.app` y ejecuta `bash scripts/build-debug-macos.sh`. Este comando compila y guarda la ROM de depuración y sus símbolos, y después restaura la ROM normal para jugar. A partir de ahí, `bash scripts/daily-team.sh` imprime la ficha completa del equipo generado para la fecha local. También acepta una fecha concreta, por ejemplo `bash scripts/daily-team.sh 2026-11-27`. El volcado usa mGBA/GDB y no cambia el resultado diario ni las estadísticas del juego.
+
 ## Equipos rivales
 
 | Pareja | Trío de Steven | Trío del compañero | BST del equipo conjunto |
@@ -128,7 +132,7 @@ Son las estadísticas base usadas por la ROM. Cada rival lleva Pokémon de nivel
 
 Los equipos de estas tablas corresponden a `main`. El pack público `content-v0.1.3` contiene los equipos anteriores.
 
-La IA usa la configuración original de Daily Steven. Incluye `Basic Trainer`, `Omniscient`, `Smart Switching`, `Smart Mon Choices`, `PP Stall Prevention`, `Randomize Switchin` y `Prediction`. `HP Aware` está desactivada.
+La IA conserva la configuración original de Daily Steven: `Basic Trainer`, `Omniscient`, `Smart Switching`, `Smart Mon Choices`, `PP Stall Prevention`, `Randomize Switchin` y `Prediction`, con `HP Aware` desactivada. En Daily Steven, Skarmory valora menos cada capa adicional de Púas: bonificación alta para la primera, menor para la segunda y ninguna para la tercera.
 
 ## Flujo de desarrollo
 

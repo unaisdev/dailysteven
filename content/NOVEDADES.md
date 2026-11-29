@@ -1,2 +1,4 @@
 - Las descripciones largas de los movimientos ya se leen completas en la ficha.
 - Estímulo muestra la descripción de su efecto en combate.
+- Aggron de Máximo lleva Cabeza Roca, Cinta Elección y más PS; ahora usa Avalancha, Terremoto, Doble Filo y Cola Férrea.
+- La IA de Steven reduce la prioridad de Púas a medida que ya hay capas colocadas.

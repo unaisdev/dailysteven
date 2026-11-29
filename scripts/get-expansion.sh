@@ -49,6 +49,6 @@ fi
 
 # Overlay + traducción + ganchos, en ese orden (lo hace apply-dailymaximo.sh).
 echo ">> Applying Daily Steven overlay (overlay -> Spanish locale -> hooks)"
-PYTHON="$PY" "$ROOT/scripts/apply-dailymaximo.sh"
+PYTHON="$PY" bash "$ROOT/scripts/apply-dailymaximo.sh"
 
 [ -n "${HOL_PLAY:-}" ] || echo "Done. Build with: scripts/build.sh"

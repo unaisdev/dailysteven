@@ -12,6 +12,7 @@ scripts/__pycache__/
 
 *.gba
 *.gba.gz
+*.elf
 *.sav
 .DS_Store
 

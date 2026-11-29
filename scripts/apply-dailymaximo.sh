@@ -44,7 +44,7 @@ PY="${PYTHON:-python3}"
 
 # 1) Traducción primero.
 if [[ -f "$ROOT/locale/es/SOURCE.json" ]]; then
-  PYTHON="$PY" "$ROOT/scripts/apply-locale.sh"
+  PYTHON="$PY" bash "$ROOT/scripts/apply-locale.sh"
 fi
 
 # 2) Ganchos después.
